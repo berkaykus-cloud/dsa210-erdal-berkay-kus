@@ -3,34 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Algorithm or Intention? — 36,941 YouTube Videos Analyzed</title>
-  <meta name="description" content="An interactive study of 4 years of YouTube history: attention drift, the Late-Night Paradox, viewer personas, a live binge simulator, and causal inference." />
+  <title>Algorithm or Intention? | 36,941 YouTube Videos Analyzed</title>
+  <meta name="description" content="An interactive study of 4 years of YouTube history: attention drift, the Late-Night Paradox, viewer personas, a live binge-watching simulator, and causal inference." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #080A0F;
-      --bg-elev: #111520;
-      --bg-card: #151A28;
-      --bg-card-hover: #1B2235;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #F1F5F9;
-      --text-muted: #94A3B8;
-      --text-dim: #64748B;
-      --accent-red: #FF3B4E;
-      --accent-red-soft: rgba(255, 59, 78, 0.14);
-      --accent-teal: #10B981;
-      --accent-teal-soft: rgba(16, 185, 129, 0.14);
+      --bg: #0F172A;
+      --bg-alt: #111C33;
+      --bg-elev: #152238;
+      --bg-card: #192640;
+      --bg-card-hover: #1F2F4F;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --text-dim: #94A3B8;
+      --accent-red: #FB5666;
+      --accent-red-soft: rgba(251, 86, 102, 0.15);
+      --accent-teal: #2DD4BF;
+      --accent-teal-soft: rgba(45, 212, 191, 0.14);
       --accent-blue: #38BDF8;
       --accent-blue-soft: rgba(56, 189, 248, 0.14);
-      --accent-amber: #F59E0B;
-      --accent-amber-soft: rgba(245, 158, 11, 0.14);
+      --accent-amber: #FBBF24;
+      --accent-amber-soft: rgba(251, 191, 36, 0.15);
       --accent-purple: #A78BFA;
       --radius: 16px;
       --radius-sm: 10px;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --shadow: 0 18px 42px rgba(2, 6, 23, 0.38);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,7 +40,7 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.62;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -57,7 +58,7 @@
     nav {
       position: sticky; top: 0; z-index: 900;
       backdrop-filter: blur(14px);
-      background: rgba(8, 10, 15, 0.8);
+      background: rgba(15, 23, 42, 0.86);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
@@ -89,41 +90,46 @@
     /* Layout */
     .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
     section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+    section.alt-bg { background: var(--bg-alt); }
     .kicker {
       display: inline-flex; align-items: center; gap: 8px;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
       text-transform: uppercase; letter-spacing: 0.12em;
       color: var(--accent-blue); margin-bottom: 12px;
     }
-    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.025em; line-height: 1.15; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.025em; line-height: 1.16; }
     h2 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); margin-bottom: 12px; }
-    .lead { font-size: 1.04rem; color: var(--text-muted); max-width: 680px; margin-bottom: 30px; }
+    .lead { font-size: 1.03rem; color: var(--text-muted); max-width: 690px; margin-bottom: 30px; }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .tech-pill {
       display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
-      padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.06);
+      padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.07);
       border: 1px solid var(--border); color: var(--text-dim);
     }
 
     /* Hero */
     .hero {
-      padding: 78px 0 68px;
+      padding: 76px 0 64px;
       background:
-        radial-gradient(circle at 18% 15%, rgba(255, 59, 78, 0.16), transparent 44%),
-        radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.12), transparent 42%),
+        radial-gradient(circle at 16% 14%, rgba(251, 86, 102, 0.15), transparent 45%),
+        radial-gradient(circle at 84% 18%, rgba(56, 189, 248, 0.14), transparent 44%),
         var(--bg);
+      border-bottom: 1px solid var(--border);
     }
     .hero-badge {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 14px; border-radius: 999px;
-      background: var(--accent-red-soft); border: 1px solid rgba(255, 59, 78, 0.35);
-      color: #FF8A95; font-size: 0.78rem; font-weight: 600; margin-bottom: 20px;
+      background: var(--accent-red-soft); border: 1px solid rgba(251, 86, 102, 0.35);
+      color: #FDA4AF; font-size: 0.79rem; font-weight: 600; margin-bottom: 20px;
     }
-    .hero h1 { font-size: clamp(2.3rem, 5.2vw, 3.9rem); max-width: 860px; margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); max-width: 900px; margin-bottom: 22px; }
     .hero h1 .hl-red { color: var(--accent-red); }
     .hero h1 .hl-teal { color: var(--accent-teal); }
-    .hero-sub { font-size: 1.12rem; color: var(--text-muted); max-width: 660px; margin-bottom: 28px; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 42px; }
+    .hero-sub {
+      font-size: 1.09rem; color: var(--text-muted); max-width: 680px; margin-bottom: 28px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 0.93rem;
@@ -131,19 +137,60 @@
       transition: transform 0.18s ease, background 0.18s ease;
     }
     .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--accent-red); color: #fff; box-shadow: 0 10px 30px rgba(255, 59, 78, 0.35); }
-    .btn-primary:hover { background: #FF2439; }
+    .btn-primary { background: var(--accent-red); color: #fff; box-shadow: 0 10px 26px rgba(251, 86, 102, 0.32); }
+    .btn-primary:hover { background: #F43F5E; }
     .btn-secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border-strong); }
     .btn-secondary:hover { background: var(--bg-card-hover); }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    @media (max-width: 940px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
     .kpi-card {
-      background: rgba(21, 26, 40, 0.85); border: 1px solid var(--border);
+      background: rgba(25, 38, 64, 0.88); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 18px 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .kpi-num { font-family: 'Space Grotesk', sans-serif; font-size: 2.05rem; font-weight: 700; line-height: 1.1; margin-bottom: 5px; }
-    .kpi-label { font-size: 0.85rem; color: var(--text-muted); }
-    .kpi-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-dim); margin-top: 7px; }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .kpi-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .kpi-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+      font-weight: 700; line-height: 1.1; white-space: nowrap;
+    }
+    .kpi-unit { font-size: 0.72em; font-weight: 600; opacity: 0.9; margin-left: 2px; }
+    .kpi-label { font-size: 0.86rem; color: var(--text-muted); line-height: 1.45; }
+    .kpi-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: var(--text-dim); margin-top: 10px; }
+
+    /* Quick Binge Definition Strip */
+    .def-strip {
+      margin-top: 18px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+    .def-strip strong { color: var(--text); }
+    .def-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7DD3FC;
+      white-space: nowrap;
+    }
+    @media (max-width: 640px) { .def-strip { flex-direction: column; align-items: flex-start; gap: 6px; } }
 
     /* Quiz */
     .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
@@ -152,23 +199,23 @@
       padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
       transition: border-color 0.25s;
     }
-    .quiz-card.answered-right { border-color: rgba(16, 185, 129, 0.6); }
-    .quiz-card.answered-wrong { border-color: rgba(245, 158, 11, 0.6); }
-    .quiz-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-dim); margin-bottom: 8px; }
-    .quiz-q { font-size: 1.04rem; font-weight: 600; margin-bottom: 16px; line-height: 1.4; }
+    .quiz-card.answered-right { border-color: rgba(45, 212, 191, 0.65); }
+    .quiz-card.answered-wrong { border-color: rgba(251, 191, 36, 0.65); }
+    .quiz-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent-blue); margin-bottom: 8px; }
+    .quiz-q { font-size: 1.03rem; font-weight: 600; margin-bottom: 16px; line-height: 1.42; }
     .quiz-opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
     .quiz-btn {
       text-align: left; padding: 11px 14px; border-radius: var(--radius-sm);
-      background: rgba(255,255,255,0.04); border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.045); border: 1px solid var(--border-strong);
       color: var(--text); font-size: 0.89rem; font-weight: 500; cursor: pointer; transition: all 0.2s;
     }
-    .quiz-btn:hover:not(:disabled) { background: rgba(56, 189, 248, 0.12); border-color: var(--accent-blue); }
-    .quiz-btn:disabled { cursor: default; opacity: 0.88; }
-    .quiz-btn.correct { background: var(--accent-teal-soft); border-color: var(--accent-teal); color: #6EE7B7; }
+    .quiz-btn:hover:not(:disabled) { background: rgba(56, 189, 248, 0.14); border-color: var(--accent-blue); }
+    .quiz-btn:disabled { cursor: default; opacity: 0.9; }
+    .quiz-btn.correct { background: var(--accent-teal-soft); border-color: var(--accent-teal); color: #99F6E4; }
     .quiz-btn.wrong { background: var(--accent-red-soft); border-color: var(--accent-red); color: #FDA4AF; }
     .quiz-reveal {
       display: none; margin-top: 8px; padding: 13px; border-radius: var(--radius-sm);
-      background: rgba(255,255,255,0.035); font-size: 0.85rem; color: var(--text-muted);
+      background: rgba(255,255,255,0.04); font-size: 0.86rem; color: var(--text-muted);
       border-left: 3px solid var(--accent-teal);
     }
     .quiz-reveal.show { display: block; animation: fadeIn 0.3s ease; }
@@ -184,40 +231,54 @@
       display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
       padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; font-weight: 600;
     }
-    .tag-red { background: var(--accent-red-soft); color: #FF8A95; }
+    .tag-red { background: var(--accent-red-soft); color: #FDA4AF; }
     .tag-blue { background: var(--accent-blue-soft); color: #7DD3FC; }
-    .tag-teal { background: var(--accent-teal-soft); color: #6EE7B7; }
-    .tag-amber { background: var(--accent-amber-soft); color: #FCD34D; }
+    .tag-teal { background: var(--accent-teal-soft); color: #99F6E4; }
+    .tag-amber { background: var(--accent-amber-soft); color: #FDE68A; }
 
-    /* Evolution */
+    /* Evolution + Mini Dual Line Chart */
     .evo-panel {
       background: var(--bg-card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 26px; margin-bottom: 20px;
     }
-    .year-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .evo-top-row {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 14px; margin-bottom: 20px;
+    }
+    .year-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
     .year-tab {
       padding: 9px 18px; border-radius: 10px;
-      background: rgba(255,255,255,0.04); border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.045); border: 1px solid var(--border-strong);
       color: var(--text-muted); font-family: 'Space Grotesk', sans-serif;
       font-weight: 700; font-size: 0.98rem; cursor: pointer; transition: all 0.2s;
     }
-    .year-tab.active { background: var(--accent-blue); color: #06101B; border-color: var(--accent-blue); }
-    .evo-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 20px; }
-    .bar-track { height: 11px; background: rgba(255,255,255,0.07); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .year-tab.active { background: var(--accent-blue); color: #081526; border-color: var(--accent-blue); }
+    .chart-legend { display: flex; gap: 16px; font-size: 0.8rem; color: var(--text-muted); }
+    .leg-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+    .evo-chart-wrap {
+      background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px 8px; margin-bottom: 22px;
+    }
+    .evo-chart-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .chart-pt { cursor: pointer; transition: r 0.2s ease; }
+
+    .evo-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .bar-track { height: 11px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; margin-top: 8px; }
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     .evo-spark { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding-top: 18px; border-top: 1px solid var(--border); }
     .spark-col {
-      padding: 11px; border-radius: 10px; background: rgba(255,255,255,0.025);
+      padding: 11px; border-radius: 10px; background: rgba(255,255,255,0.03);
       border: 1px solid transparent; cursor: pointer; transition: all 0.2s;
     }
-    .spark-col.active { background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.45); }
+    .spark-col.active { background: rgba(56, 189, 248, 0.10); border-color: rgba(56, 189, 248, 0.5); }
 
     /* Compact Data Detective Strip */
     .detective-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
     .detective-card {
       background: var(--bg-elev); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 18px 20px; font-size: 0.88rem; color: var(--text-muted);
+      border-radius: var(--radius-sm); padding: 20px; font-size: 0.9rem; color: var(--text-muted);
     }
+    .detective-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
     .detective-card strong { color: var(--text); }
 
     /* Intent & Rhythms */
@@ -230,12 +291,12 @@
       color: var(--text-muted); font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: all 0.2s;
     }
     .toggle-btn.active-passive { background: var(--accent-red); color: #fff; }
-    .toggle-btn.active-search { background: var(--accent-teal); color: #051B11; }
+    .toggle-btn.active-search { background: var(--accent-teal); color: #05201D; }
     .intent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
     .metric-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-    .metric-val { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; margin: 4px 0; transition: color 0.25s; }
+    .metric-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.95rem; font-weight: 700; margin: 4px 0; transition: color 0.25s; }
     .markov-flow { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 22px; }
-    .flow-row { display: grid; grid-template-columns: 185px 1fr 70px; align-items: center; gap: 14px; margin-bottom: 13px; }
+    .flow-row { display: grid; grid-template-columns: 205px 1fr 70px; align-items: center; gap: 14px; margin-bottom: 13px; }
     .flow-row:last-child { margin-bottom: 0; }
     .flow-label { font-size: 0.88rem; font-weight: 500; }
     .flow-pct { font-family: 'JetBrains Mono', monospace; font-weight: 700; text-align: right; font-size: 0.94rem; }
@@ -264,9 +325,11 @@
     .arch-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 20px; transition: transform 0.2s, border-color 0.2s;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
     .arch-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
-    .arch-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .arch-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .arch-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
     .arch-stats {
       margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
       display: grid; grid-template-columns: 1fr 1fr; gap: 9px;
@@ -283,31 +346,31 @@
     }
     .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .preset-btn {
-      padding: 7px 11px; border-radius: 8px; background: rgba(255,255,255,0.05);
+      padding: 7px 11px; border-radius: 8px; background: rgba(255,255,255,0.055);
       border: 1px solid var(--border-strong); color: var(--text-muted);
-      font-size: 0.79rem; font-weight: 500; cursor: pointer; transition: all 0.18s;
+      font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: all 0.18s;
     }
-    .preset-btn:hover { background: rgba(56, 189, 248, 0.14); border-color: var(--accent-blue); color: var(--text); }
+    .preset-btn:hover { background: rgba(56, 189, 248, 0.16); border-color: var(--accent-blue); color: var(--text); }
     .ctrl-group { margin-bottom: 16px; }
     .ctrl-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; font-size: 0.86rem; font-weight: 600; }
     .ctrl-val { font-family: 'JetBrains Mono', monospace; color: var(--accent-blue); font-size: 0.83rem; }
     .seg-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .seg-btn {
       flex: 1; min-width: 90px; padding: 9px 10px; border-radius: 9px;
-      background: rgba(255,255,255,0.04); border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.045); border: 1px solid var(--border-strong);
       color: var(--text-muted); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.18s;
     }
     .seg-btn.active-red { background: var(--accent-red); color: #fff; border-color: var(--accent-red); }
-    .seg-btn.active-teal { background: var(--accent-teal); color: #051B11; border-color: var(--accent-teal); }
+    .seg-btn.active-teal { background: var(--accent-teal); color: #05201D; border-color: var(--accent-teal); }
     input[type="range"] { width: 100%; accent-color: var(--accent-blue); cursor: pointer; }
     select.sim-select {
       width: 100%; padding: 9px 11px; border-radius: 9px;
-      background: #0D111A; border: 1px solid var(--border-strong);
+      background: #0F172A; border: 1px solid var(--border-strong);
       color: var(--text); font-family: 'Inter', sans-serif; font-size: 0.88rem;
     }
     .sim-output {
       display: flex; flex-direction: column; justify-content: space-between; text-align: center;
-      background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.10), transparent 60%), var(--bg-card);
+      background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.12), transparent 60%), var(--bg-card);
     }
     .gauge-box { position: relative; width: 230px; margin: 4px auto; }
     .gauge-pct { font-family: 'Space Grotesk', sans-serif; font-size: 3rem; font-weight: 700; margin-top: -34px; line-height: 1; }
@@ -316,11 +379,12 @@
       border-radius: 999px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.03em;
     }
     .cf-box {
-      text-align: left; background: rgba(255,255,255,0.035); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 14px; margin-top: 10px; font-size: 0.85rem;
+      text-align: left; background: rgba(255,255,255,0.045); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px; margin-top: 10px; font-size: 0.86rem; color: var(--text-muted);
     }
-    .driver-list { text-align: left; margin-top: 12px; font-size: 0.81rem; color: var(--text-muted); }
-    .driver-item { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.07); }
+    .cf-box strong { color: var(--text); }
+    .driver-list { text-align: left; margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); }
+    .driver-item { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed rgba(148,163,184,0.15); }
     .driver-item:last-child { border-bottom: none; }
 
     .causal-strip {
@@ -330,15 +394,15 @@
     .ate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; margin-top: 18px; }
     .ate-bar-row { margin-bottom: 14px; }
     .ate-bar-row:last-child { margin-bottom: 0; }
-    .ate-bar-top { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 5px; }
+    .ate-bar-top { display: flex; justify-content: space-between; font-size: 0.87rem; margin-bottom: 5px; }
 
     /* Takeaways & Gallery */
     .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 22px; }
     .rule-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
-    .rule-icon { font-size: 1.4rem; margin-bottom: 8px; }
+    .rule-icon { font-size: 1.35rem; margin-bottom: 8px; }
     .rct-banner {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.11));
-      border: 1px solid rgba(16, 185, 129, 0.35); border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.14), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(45, 212, 191, 0.35); border-radius: var(--radius);
       padding: 24px; margin-bottom: 36px;
     }
 
@@ -355,9 +419,9 @@
     .gal-tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
     .gal-frame { background: #fff; border-radius: 12px; padding: 12px; box-shadow: var(--shadow); }
     .gal-frame img { width: 100%; height: auto; display: block; border-radius: 6px; }
-    .gal-caption { margin-top: 12px; font-size: 0.88rem; color: var(--text-muted); }
+    .gal-caption { margin-top: 12px; font-size: 0.89rem; color: var(--text-muted); }
 
-    footer { padding: 44px 0 58px; color: var(--text-dim); font-size: 0.86rem; }
+    footer { padding: 44px 0 58px; color: var(--text-dim); font-size: 0.86rem; background: #0C1324; }
     .footer-inner { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px; }
     .nb-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .nb-pill {
@@ -401,10 +465,15 @@
   <header class="hero" id="top">
     <div class="container">
       <div class="hero-badge">DSA 210 · Sabancı University · Personal Data Story</div>
-      <h1><span class="hl-red">Algorithm</span> or <span class="hl-teal">Intention</span>? Four Years of My YouTube Attention.</h1>
-      <p class="hero-sub">
-        I analyzed <strong>36,941 videos</strong> I watched between 2023 and 2026. In <strong>88.6%</strong> of my sessions, I opened YouTube with no search—just clicking the feed. Here is how those first 5 seconds shape everything that follows.
-      </p>
+      <h1>
+        <span class="hl-red">Algorithm</span> or <span class="hl-teal">Intention</span>?<br />
+        Four Years of My YouTube Attention.
+      </h1>
+      <div class="hero-sub">
+        <span>I analyzed <strong>36,941 videos</strong> I watched between 2023 and 2026.</span>
+        <span>In <strong>88.6%</strong> of my sessions, I opened YouTube with no search, just clicking the feed.</span>
+        <span>Here is how those first 5 seconds shape everything that follows.</span>
+      </div>
       <div class="hero-actions">
         <a href="#quiz" class="btn btn-primary">Take the 20-Second Quiz ↓</a>
         <a href="#simulator" class="btn btn-secondary">Play with the Live Model</a>
@@ -413,31 +482,67 @@
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-num" style="color: var(--accent-red);">88.6%</div>
-          <div class="kpi-label">Sessions started passively on the homepage</div>
+          <div>
+            <div class="kpi-top">
+              <div class="kpi-num" style="color: var(--accent-red);">88.6%</div>
+              <span class="kpi-icon" style="background: var(--accent-red-soft); color: var(--accent-red);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              </span>
+            </div>
+            <div class="kpi-label">Sessions started passively on the homepage</div>
+          </div>
           <div class="kpi-sub">3,048 passive vs. 391 search</div>
         </div>
+
         <div class="kpi-card">
-          <div class="kpi-num" style="color: var(--accent-teal);">−23.8 pp</div>
-          <div class="kpi-label">Less Learning → Entertainment drift after a search</div>
+          <div>
+            <div class="kpi-top">
+              <div class="kpi-num" style="color: var(--accent-teal);">48% → 24%</div>
+              <span class="kpi-icon" style="background: var(--accent-teal-soft); color: var(--accent-teal);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </span>
+            </div>
+            <div class="kpi-label">Learning to Entertainment drift drops in half after a search</div>
+          </div>
           <div class="kpi-sub">Markov chain · 25,262 transitions</div>
         </div>
+
         <div class="kpi-card">
-          <div class="kpi-num" style="color: var(--accent-blue);">2.14×</div>
-          <div class="kpi-label">More focused after midnight than during the day</div>
-          <div class="kpi-sub">TF-IDF cosine: 0.227 vs. 0.106</div>
+          <div>
+            <div class="kpi-top">
+              <div class="kpi-num" style="color: var(--accent-blue);">+114%</div>
+              <span class="kpi-icon" style="background: var(--accent-blue-soft); color: var(--accent-blue);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+              </span>
+            </div>
+            <div class="kpi-label">Higher topic focus after midnight than during the day</div>
+          </div>
+          <div class="kpi-sub">TF-IDF similarity: 0.227 vs. 0.106</div>
         </div>
+
         <div class="kpi-card">
-          <div class="kpi-num" style="color: var(--accent-amber);">−16 to −19 pp</div>
-          <div class="kpi-label">Causal drop in binge risk from searching first</div>
-          <div class="kpi-sub">PSM −18.8 pp · IPW −15.7 pp</div>
+          <div>
+            <div class="kpi-top">
+              <div class="kpi-num" style="color: var(--accent-amber);">-16 to -19<span class="kpi-unit">pp</span></div>
+              <span class="kpi-icon" style="background: var(--accent-amber-soft); color: var(--accent-amber);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
+              </span>
+            </div>
+            <div class="kpi-label">Percentage-point (pp) drop in "binge" risk when searching first</div>
+          </div>
+          <div class="kpi-sub">Causal check: PSM -18.8, IPW -15.7</div>
         </div>
+      </div>
+
+      <div class="def-strip">
+        <span class="def-badge">Quick Note</span>
+        <span>What counts as a <strong>"binge"</strong> session here? Watching <strong>45+ minutes</strong> or <strong>10+ videos</strong> in one sitting. A new session begins after a 30-minute break.</span>
       </div>
     </div>
   </header>
 
   <!-- GUESS FIRST QUIZ -->
-  <section id="quiz">
+  <section id="quiz" class="alt-bg">
     <div class="container">
       <div class="kicker">Guess First</div>
       <h2>Can you beat four years of real logs?</h2>
@@ -447,14 +552,14 @@
         <div class="quiz-card" id="qcard-1">
           <div>
             <div class="quiz-tag">THE LATE-NIGHT PARADOX</div>
-            <div class="quiz-q">When am I more focused on a single topic—during the day or between midnight and 5 AM?</div>
+            <div class="quiz-q">When am I more focused on a single topic: during the day, or between midnight and 5 AM?</div>
             <div class="quiz-opts">
-              <button class="quiz-btn" onclick="answerQuiz(1, false, this)">Daytime, when I'm actually awake</button>
-              <button class="quiz-btn" onclick="answerQuiz(1, true, this)">Late night (00:00–05:00)</button>
+              <button class="quiz-btn" onclick="answerQuiz(1, false, this)">Daytime, when I am actually awake</button>
+              <button class="quiz-btn" onclick="answerQuiz(1, true, this)">Late night (00:00 to 05:00)</button>
             </div>
           </div>
           <div class="quiz-reveal" id="qrev-1">
-            <strong>Late night wins by over 2×.</strong> Topic similarity jumps from <strong>0.106 → 0.227</strong>, Shorts drop in half, and median sessions stretch from 19 to 32 minutes. At 2 AM I'm not zapping—I'm deep-diving.
+            <strong>Late night wins by +114%.</strong> Topic similarity jumps from <strong>0.106 to 0.227</strong>, Shorts drop in half, and typical sessions stretch from 19 to 32 minutes. At 2 AM I am not randomly clicking around; I am diving deep into one subject.
           </div>
         </div>
 
@@ -463,12 +568,12 @@
             <div class="quiz-tag">ATTENTION DRIFT</div>
             <div class="quiz-q">While watching an educational video, how much does starting with a search stop me from drifting to Entertainment?</div>
             <div class="quiz-opts">
-              <button class="quiz-btn" onclick="answerQuiz(2, false, this)">Barely changes anything (~4 points)</button>
-              <button class="quiz-btn" onclick="answerQuiz(2, true, this)">Cuts the distraction risk in half (~24 points)</button>
+              <button class="quiz-btn" onclick="answerQuiz(2, false, this)">Barely changes anything (about 4 percentage points)</button>
+              <button class="quiz-btn" onclick="answerQuiz(2, true, this)">Cuts the distraction risk in half (from 48% down to 24%)</button>
             </div>
           </div>
           <div class="quiz-reveal" id="qrev-2">
-            <strong>Right in half.</strong> Drifting from Learning to Entertainment drops from <strong>47.7% → 24.0%</strong>, while staying on Learning nearly doubles (<strong>20.1% → 38.0%</strong>).
+            <strong>Right in half.</strong> Drifting from Learning to Entertainment drops from <strong>47.7% to 24.0%</strong>, while staying on Learning nearly doubles (<strong>20.1% to 38.0%</strong>).
           </div>
         </div>
 
@@ -477,7 +582,7 @@
             <div class="quiz-tag">HABIT EVOLUTION</div>
             <div class="quiz-q">From 2023 to 2026, what happened to the share of Shorts in my watch history?</div>
             <div class="quiz-opts">
-              <button class="quiz-btn" onclick="answerQuiz(3, false, this)">Exploded upward as short-form took over</button>
+              <button class="quiz-btn" onclick="answerQuiz(3, false, this)">Exploded upward as short-form videos took over</button>
               <button class="quiz-btn" onclick="answerQuiz(3, true, this)">Collapsed from 83.5% down to 26.1%</button>
             </div>
           </div>
@@ -499,14 +604,67 @@
     <div class="container">
       <div class="kicker">The 4-Year Shift</div>
       <h2>From 4.5-minute Shorts bursts to 37.5-minute sessions.</h2>
-      <p class="lead">Click through each year to watch quick dopamine scrolling fade into long-form viewing.</p>
+      <p class="lead">Click any year below (or click a point on the trend line) to watch quick scrolling fade into long-form viewing.</p>
 
       <div class="evo-panel">
-        <div class="year-tabs">
-          <button class="year-tab active" onclick="selectYear('2023')">2023</button>
-          <button class="year-tab" onclick="selectYear('2024')">2024</button>
-          <button class="year-tab" onclick="selectYear('2025')">2025</button>
-          <button class="year-tab" onclick="selectYear('2026')">2026</button>
+        <div class="evo-top-row">
+          <div class="year-tabs">
+            <button class="year-tab active" onclick="selectYear('2023')">2023</button>
+            <button class="year-tab" onclick="selectYear('2024')">2024</button>
+            <button class="year-tab" onclick="selectYear('2025')">2025</button>
+            <button class="year-tab" onclick="selectYear('2026')">2026</button>
+          </div>
+          <div class="chart-legend">
+            <span><i class="leg-dot" style="background: var(--accent-red);"></i>Shorts Share (%)</span>
+            <span><i class="leg-dot" style="background: var(--accent-teal);"></i>Median Session (min)</span>
+          </div>
+        </div>
+
+        <!-- Clean Dual-Line SVG Trend Visual -->
+        <div class="evo-chart-wrap">
+          <svg viewBox="0 0 680 155" aria-label="4-year Shorts share vs median session duration">
+            <line x1="60" y1="22" x2="620" y2="22" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 4"/>
+            <line x1="60" y1="72" x2="620" y2="72" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 4"/>
+            <line x1="60" y1="122" x2="620" y2="122" stroke="rgba(148,163,184,0.22)"/>
+
+            <!-- Highlight vertical column -->
+            <line id="activeYearGuide" x1="100" y1="16" x2="100" y2="126" stroke="rgba(56,189,248,0.45)" stroke-width="2" stroke-dasharray="3 3"/>
+
+            <!-- Shorts line: 83.5 -> y=34.5, 56.9 -> y=61.1, 44.7 -> y=73.3, 26.1 -> y=91.9 -->
+            <polyline fill="none" stroke="#FB5666" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="100,35 260,61 420,73 580,92"/>
+            <!-- Median Duration line (scaled 0-42m across y=122..22): 4.5->111, 22.3->69, 33.0->43, 37.5->33 -->
+            <polyline fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="100,111 260,69 420,43 580,33"/>
+
+            <!-- Clickable points -->
+            <g class="chart-pt" onclick="selectYear('2023')">
+              <circle id="ptS-2023" cx="100" cy="35" r="7" fill="#FB5666" stroke="#0F172A" stroke-width="2"/>
+              <text x="100" y="21" text-anchor="middle" fill="#FDA4AF" font-family="JetBrains Mono" font-size="11" font-weight="700">83.5%</text>
+              <circle id="ptM-2023" cx="100" cy="111" r="7" fill="#2DD4BF" stroke="#0F172A" stroke-width="2"/>
+              <text x="100" y="102" text-anchor="middle" fill="#99F6E4" font-family="JetBrains Mono" font-size="11" font-weight="700">4.5m</text>
+              <text x="100" y="144" text-anchor="middle" fill="#CBD5E1" font-family="Space Grotesk" font-size="12" font-weight="700">2023</text>
+            </g>
+            <g class="chart-pt" onclick="selectYear('2024')">
+              <circle id="ptS-2024" cx="260" cy="61" r="5.5" fill="#FB5666" stroke="#0F172A" stroke-width="2"/>
+              <text x="260" y="49" text-anchor="middle" fill="#FDA4AF" font-family="JetBrains Mono" font-size="11">56.9%</text>
+              <circle id="ptM-2024" cx="260" cy="69" r="5.5" fill="#2DD4BF" stroke="#0F172A" stroke-width="2"/>
+              <text x="260" y="88" text-anchor="middle" fill="#99F6E4" font-family="JetBrains Mono" font-size="11">22.3m</text>
+              <text x="260" y="144" text-anchor="middle" fill="#94A3B8" font-family="Space Grotesk" font-size="12" font-weight="700">2024</text>
+            </g>
+            <g class="chart-pt" onclick="selectYear('2025')">
+              <circle id="ptS-2025" cx="420" cy="73" r="5.5" fill="#FB5666" stroke="#0F172A" stroke-width="2"/>
+              <text x="420" y="92" text-anchor="middle" fill="#FDA4AF" font-family="JetBrains Mono" font-size="11">44.7%</text>
+              <circle id="ptM-2025" cx="420" cy="43" r="5.5" fill="#2DD4BF" stroke="#0F172A" stroke-width="2"/>
+              <text x="420" y="31" text-anchor="middle" fill="#99F6E4" font-family="JetBrains Mono" font-size="11">33.0m</text>
+              <text x="420" y="144" text-anchor="middle" fill="#94A3B8" font-family="Space Grotesk" font-size="12" font-weight="700">2025</text>
+            </g>
+            <g class="chart-pt" onclick="selectYear('2026')">
+              <circle id="ptS-2026" cx="580" cy="92" r="5.5" fill="#FB5666" stroke="#0F172A" stroke-width="2"/>
+              <text x="580" y="111" text-anchor="middle" fill="#FDA4AF" font-family="JetBrains Mono" font-size="11">26.1%</text>
+              <circle id="ptM-2026" cx="580" cy="33" r="5.5" fill="#2DD4BF" stroke="#0F172A" stroke-width="2"/>
+              <text x="580" y="21" text-anchor="middle" fill="#99F6E4" font-family="JetBrains Mono" font-size="11">37.5m</text>
+              <text x="580" y="144" text-anchor="middle" fill="#94A3B8" font-family="Space Grotesk" font-size="12" font-weight="700">2026</text>
+            </g>
+          </svg>
         </div>
 
         <div class="evo-metrics">
@@ -528,48 +686,59 @@
         </div>
 
         <p id="evoNote" style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 18px;">
-          <strong>2023 — Peak Short-Form:</strong> Over 4 in 5 videos were under 60 seconds, making sessions short and scattered.
+          <strong>2023 (Peak Short-Form):</strong> Over 4 in 5 videos were under 60 seconds, keeping sessions short and scattered.
         </p>
 
         <div class="evo-spark">
           <div class="spark-col active" data-y="2023" onclick="selectYear('2023')">
             <div class="mono" style="font-size: 0.75rem; color: var(--text-dim);">2023</div>
             <div style="font-weight: 700; color: var(--accent-red);">83.5% Shorts</div>
-            <div style="font-size: 0.8rem; color: var(--text-muted);">4.5m median</div>
+            <div style="font-size: 0.81rem; color: var(--text-muted);">4.5m median</div>
           </div>
           <div class="spark-col" data-y="2024" onclick="selectYear('2024')">
             <div class="mono" style="font-size: 0.75rem; color: var(--text-dim);">2024 · Uni Start</div>
             <div style="font-weight: 700; color: var(--accent-amber);">56.9% Shorts</div>
-            <div style="font-size: 0.8rem; color: var(--text-muted);">22.3m median</div>
+            <div style="font-size: 0.81rem; color: var(--text-muted);">22.3m median</div>
           </div>
           <div class="spark-col" data-y="2025" onclick="selectYear('2025')">
             <div class="mono" style="font-size: 0.75rem; color: var(--text-dim);">2025</div>
             <div style="font-weight: 700; color: var(--accent-blue);">44.7% Shorts</div>
-            <div style="font-size: 0.8rem; color: var(--text-muted);">33.0m median</div>
+            <div style="font-size: 0.81rem; color: var(--text-muted);">33.0m median</div>
           </div>
           <div class="spark-col" data-y="2026" onclick="selectYear('2026')">
             <div class="mono" style="font-size: 0.75rem; color: var(--text-dim);">2026</div>
             <div style="font-weight: 700; color: var(--accent-teal);">26.1% Shorts</div>
-            <div style="font-size: 0.8rem; color: var(--text-muted);">37.5m median</div>
+            <div style="font-size: 0.81rem; color: var(--text-muted);">37.5m median</div>
           </div>
         </div>
       </div>
 
       <div class="detective-grid">
         <div class="detective-card">
-          <span class="tag tag-red">DATA TRAP #1 · RESCUED</span><br>
-          <strong>Google Takeout hid 100% of Shorts.</strong> Raw watch URLs contained zero <span class="mono">/shorts/</span> links. Pulling real video lengths for <strong>31,466 unique videos</strong> via YouTube API v3 (87.9% coverage) saved the entire trend above.
+          <div class="detective-head">
+            <span class="kpi-icon" style="background: var(--accent-red-soft); color: var(--accent-red);">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <span class="tag tag-red" style="margin:0;">DATA TRAP #1 · RESCUED</span>
+          </div>
+          <strong>At first, my history showed 0% Shorts</strong> because Google exports Shorts with regular video links, leaving no Shorts tag. Getting real video lengths for <strong>31,466 videos</strong> via the YouTube API rescued the entire 4-year trend.
         </div>
+
         <div class="detective-card">
-          <span class="tag tag-blue">DATA TRAP #2 · FIXED MID-PROJECT</span><br>
-          <strong>Caught an artificial 20-minute wall.</strong> Our first distribution check spotted a fake pile-up at 20 min from an overly tight duration cap. Raising it to 60 min and plugging in <strong>exact Sabancı final exam dates</strong> revealed the real patterns.
+          <div class="detective-head">
+            <span class="kpi-icon" style="background: var(--accent-blue-soft); color: var(--accent-blue);">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            </span>
+            <span class="tag tag-blue" style="margin:0;">DATA TRAP #2 · FIXED MID-PROJECT</span>
+          </div>
+          <strong>Caught a fake 20-minute wall.</strong> An early check spotted an unnatural spike right at 20 minutes caused by a tight cap on each session's last video. Raising it to 60 minutes and adding <strong>exact Sabancı final exam dates</strong> revealed the real patterns.
         </div>
       </div>
     </div>
   </section>
 
   <!-- INTENT VS. ALGORITHM + PARADOX + EXAMS -->
-  <section id="intent">
+  <section id="intent" class="alt-bg">
     <div class="container">
       <div class="kicker">Intent &amp; Rhythms</div>
       <h2>Searching first acts like an armor shield.</h2>
@@ -582,31 +751,31 @@
 
       <div class="intent-grid">
         <div class="metric-box">
-          <div style="font-size: 0.83rem; color: var(--text-muted);">Binge Session Rate</div>
+          <div style="font-size: 0.84rem; color: var(--text-muted);">"Binge" Session Rate</div>
           <div class="metric-val" id="mBinge" style="color: var(--accent-red);">51.6%</div>
-          <div class="mono" style="font-size: 0.72rem; color: var(--text-dim);">p = 1.16e−15</div>
+          <div class="mono" style="font-size: 0.72rem; color: var(--text-dim);">p = 1.16e-15</div>
         </div>
         <div class="metric-box">
-          <div style="font-size: 0.83rem; color: var(--text-muted);">Typical Session Length</div>
+          <div style="font-size: 0.84rem; color: var(--text-muted);">Typical Session Length</div>
           <div class="metric-val" id="mDur" style="color: var(--accent-red);">21.2 min</div>
-          <div class="mono" style="font-size: 0.72rem; color: var(--text-dim);">MW-U p = 1.25e−12</div>
+          <div class="mono" style="font-size: 0.72rem; color: var(--text-dim);">MW-U p = 1.25e-12</div>
         </div>
         <div class="metric-box">
-          <div style="font-size: 0.83rem; color: var(--text-muted);">Category Jumps / Session</div>
+          <div style="font-size: 0.84rem; color: var(--text-muted);">Category Jumps / Session</div>
           <div class="metric-val" id="mSwitch" style="color: var(--accent-red);">4.04</div>
-          <div class="mono" style="font-size: 0.72rem; color: var(--text-dim);">Welch p = 6.93e−15</div>
+          <div class="mono" style="font-size: 0.72rem; color: var(--text-dim);">Welch p = 6.93e-15</div>
         </div>
         <div class="metric-box">
-          <div style="font-size: 0.83rem; color: var(--text-muted);">Topic Focus Score</div>
+          <div style="font-size: 0.84rem; color: var(--text-muted);">Topic Focus Score</div>
           <div class="metric-val" id="mCos" style="color: var(--accent-red);">0.107</div>
-          <div class="mono" style="font-size: 0.72rem; color: var(--text-dim);">TF-IDF cosine · p = 5.38e−11</div>
+          <div class="mono" style="font-size: 0.72rem; color: var(--text-dim);">TF-IDF cosine · p = 5.38e-11</div>
         </div>
       </div>
 
       <div class="markov-flow">
         <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
           <h3>After a <span style="color: var(--accent-blue);">Learning &amp; Info</span> video, where do I go next?</h3>
-          <span class="mono" id="markovModeTag" style="font-size: 0.76rem; color: #FF8A95;">PASSIVE ENTRY · 25,262 transitions</span>
+          <span class="mono" id="markovModeTag" style="font-size: 0.76rem; color: #FDA4AF;">PASSIVE ENTRY · 25,262 transitions</span>
         </div>
 
         <div class="flow-row">
@@ -629,7 +798,7 @@
           <div class="bar-track" style="margin: 0;"><div class="bar-fill" id="barDriftMus" style="width: 6.2%; background: var(--accent-purple);"></div></div>
           <div class="flow-pct" id="pctDriftMus" style="color: var(--accent-purple);">6.2%</div>
         </div>
-        <p style="margin-top: 14px; font-size: 0.83rem; color: var(--text-dim);">
+        <p style="margin-top: 14px; font-size: 0.84rem; color: var(--text-dim);">
           Bonus finding: <strong>Music</strong> is the stickiest island (76.9% chance of playing Music next), while <strong>Entertainment</strong> pulls hardest from every other category.
         </p>
       </div>
@@ -637,8 +806,8 @@
       <div class="split-2">
         <div class="panel">
           <span class="tag tag-blue">THE LATE-NIGHT PARADOX</span>
-          <h3 style="margin-bottom: 8px;">3 AM isn't mindless scrolling—it's deep focus.</h3>
-          <p style="color: var(--text-muted); font-size: 0.89rem; margin-bottom: 14px;">
+          <h3 style="margin-bottom: 8px;">3 AM is not mindless scrolling. It is deep focus.</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">
             Between <strong>00:00 and 05:00</strong>, I watch fewer videos and half as many Shorts, yet stay 69% longer because consecutive videos stick to one topic.
           </p>
           <div class="compare-row">
@@ -651,15 +820,15 @@
           </div>
           <div class="compare-row">
             <span>Topic Focus (TF-IDF)</span>
-            <span class="mono"><span style="color:var(--text-dim);">Day 0.106</span> → <strong style="color:var(--accent-teal);">Night 0.227</strong></span>
+            <span class="mono"><span style="color:var(--text-dim);">Day 0.106</span> → <strong style="color:var(--accent-teal);">Night 0.227 (+114%)</strong></span>
           </div>
         </div>
 
         <div class="panel">
           <span class="tag tag-amber">FINAL EXAM GRAVITY</span>
           <h3 style="margin-bottom: 8px;">Finals quietly add +11 minutes per session.</h3>
-          <p style="color: var(--text-muted); font-size: 0.89rem;">
-            Comparing only active semesters (holidays excluded), median sessions jump from <strong>28.0 → 39.0 min</strong> during exact final exam weeks <span class="tech-pill">p = 0.011</span>.
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Comparing only active semesters (holidays excluded), typical sessions jump from <strong>28.0 to 39.0 min</strong> during exact final exam weeks <span class="tech-pill">p = 0.011</span>.
           </p>
           <div class="staircase">
             <div class="stair-col">
@@ -675,7 +844,7 @@
               <div class="stair-cap">Final Weeks<br><span class="mono">(n=182)</span></div>
             </div>
           </div>
-          <p style="font-size: 0.78rem; color: var(--text-dim);">Late-night (00–05) session share climbs steadily toward finals (directional at n=182, p = 0.171).</p>
+          <p style="font-size: 0.79rem; color: var(--text-dim);">Late-night (00:00 to 05:00) share climbs steadily toward finals (directional at n=182, p = 0.171).</p>
         </div>
       </div>
     </div>
@@ -687,18 +856,25 @@
       <div class="kicker">Four Personas</div>
       <h2>Every session falls into one of four distinct modes.</h2>
       <p class="lead">
-        Grouping all 3,439 sessions by length, Shorts share, switching, hour, and intent uncovers four clear habits.
+        Grouping all 3,439 sessions by length, Shorts share, switching, hour, and intent uncovers four clear viewing habits.
         <span class="tech-pill" style="margin-left: 6px;">K-Means k=4 · PCA 63.8% var · Silhouette 0.414</span>
       </p>
 
       <div class="arch-grid">
         <div class="arch-card" style="border-top: 3px solid var(--accent-red);">
-          <div class="arch-top">
-            <span class="tag tag-red" style="margin:0;">22.4% OF SESSIONS</span>
-            <span class="mono" style="font-size: 0.74rem; color: var(--text-dim);">n = 771</span>
+          <div>
+            <div class="arch-top">
+              <span class="tag tag-red" style="margin:0;">22.4% OF SESSIONS</span>
+              <span class="mono" style="font-size: 0.74rem; color: var(--text-dim);">n = 771</span>
+            </div>
+            <div class="arch-head">
+              <span class="kpi-icon" style="background: var(--accent-red-soft); color: var(--accent-red);">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              </span>
+              <h3 style="font-size: 1.12rem;">Algorithmic Shorts Marathon</h3>
+            </div>
+            <p style="font-size: 0.86rem; color: var(--text-muted);">Pure autopilot: 33 videos per sitting, constant topic jumping, and almost never started by a search.</p>
           </div>
-          <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Algorithmic Shorts Marathon</h3>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">Pure autopilot: 33 videos per sitting, constant topic jumping, almost never triggered by search.</p>
           <div class="arch-stats">
             <div><div class="arch-stat-val">33.2</div><div class="arch-stat-lbl">Avg. Videos</div></div>
             <div><div class="arch-stat-val">14.4</div><div class="arch-stat-lbl">Cat. Jumps</div></div>
@@ -708,12 +884,19 @@
         </div>
 
         <div class="arch-card" style="border-top: 3px solid var(--accent-teal);">
-          <div class="arch-top">
-            <span class="tag tag-teal" style="margin:0;">48.9% OF SESSIONS</span>
-            <span class="mono" style="font-size: 0.74rem; color: var(--text-dim);">n = 1,682</span>
+          <div>
+            <div class="arch-top">
+              <span class="tag tag-teal" style="margin:0;">48.9% OF SESSIONS</span>
+              <span class="mono" style="font-size: 0.74rem; color: var(--text-dim);">n = 1,682</span>
+            </div>
+            <div class="arch-head">
+              <span class="kpi-icon" style="background: var(--accent-teal-soft); color: var(--accent-teal);">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              </span>
+              <h3 style="font-size: 1.12rem;">Daytime Long-Form Focus</h3>
+            </div>
+            <p style="font-size: 0.86rem; color: var(--text-muted);">My main mode: almost zero Shorts, settling in for a small set of full-length videos.</p>
           </div>
-          <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Daytime Long-Form Focus</h3>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">My main mode: almost zero Shorts, sitting down for a handful of full-length videos.</p>
           <div class="arch-stats">
             <div><div class="arch-stat-val">36.4m</div><div class="arch-stat-lbl">Median Dur.</div></div>
             <div><div class="arch-stat-val">3.7</div><div class="arch-stat-lbl">Avg. Videos</div></div>
@@ -723,12 +906,19 @@
         </div>
 
         <div class="arch-card" style="border-top: 3px solid var(--accent-amber);">
-          <div class="arch-top">
-            <span class="tag tag-amber" style="margin:0;">19.1% OF SESSIONS</span>
-            <span class="mono" style="font-size: 0.74rem; color: var(--text-dim);">n = 658</span>
+          <div>
+            <div class="arch-top">
+              <span class="tag tag-amber" style="margin:0;">19.1% OF SESSIONS</span>
+              <span class="mono" style="font-size: 0.74rem; color: var(--text-dim);">n = 658</span>
+            </div>
+            <div class="arch-head">
+              <span class="kpi-icon" style="background: var(--accent-amber-soft); color: var(--accent-amber);">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </span>
+              <h3 style="font-size: 1.12rem;">Quick Shorts Snack</h3>
+            </div>
+            <p style="font-size: 0.86rem; color: var(--text-muted);">Two-minute micro-breaks between classes: 3 to 4 Shorts, then phone locked.</p>
           </div>
-          <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Quick Shorts Snack</h3>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">Two-minute micro-breaks between classes: 3–4 Shorts, then phone locked.</p>
           <div class="arch-stats">
             <div><div class="arch-stat-val">1.9m</div><div class="arch-stat-lbl">Median Dur.</div></div>
             <div><div class="arch-stat-val">3.8</div><div class="arch-stat-lbl">Avg. Videos</div></div>
@@ -738,12 +928,19 @@
         </div>
 
         <div class="arch-card" style="border-top: 3px solid var(--accent-blue);">
-          <div class="arch-top">
-            <span class="tag tag-blue" style="margin:0;">9.5% OF SESSIONS</span>
-            <span class="mono" style="font-size: 0.74rem; color: var(--text-dim);">n = 328</span>
+          <div>
+            <div class="arch-top">
+              <span class="tag tag-blue" style="margin:0;">9.5% OF SESSIONS</span>
+              <span class="mono" style="font-size: 0.74rem; color: var(--text-dim);">n = 328</span>
+            </div>
+            <div class="arch-head">
+              <span class="kpi-icon" style="background: var(--accent-blue-soft); color: var(--accent-blue);">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+              </span>
+              <h3 style="font-size: 1.12rem;">Late-Night Deep Diver</h3>
+            </div>
+            <p style="font-size: 0.86rem; color: var(--text-muted);">100% after midnight, highest search rate, and the single highest topic focus of any mode.</p>
           </div>
-          <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Late-Night Deep Diver</h3>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">100% after midnight, highest search rate, and the single highest topic focus of any mode.</p>
           <div class="arch-stats">
             <div><div class="arch-stat-val">32.1m</div><div class="arch-stat-lbl">Median Dur.</div></div>
             <div><div class="arch-stat-val">19%</div><div class="arch-stat-lbl">Search Entry</div></div>
@@ -756,12 +953,12 @@
   </section>
 
   <!-- LIVE MODEL & CAUSALITY -->
-  <section id="simulator">
+  <section id="simulator" class="alt-bg">
     <div class="container">
       <div class="kicker">Live Model &amp; Causality</div>
-      <h2>Can a model predict a binge at second zero? Try it.</h2>
+      <h2>Can a model predict a "binge" session at second zero? Try it.</h2>
       <p class="lead">
-        This simulator runs the real Logistic Regression model trained on my history—using <em>only</em> what is known the moment a session starts. Pick a scenario or move the sliders to watch binge risk (≥45 min or ≥10 videos) shift live.
+        This simulator runs the real Logistic Regression model trained on my history, using <em>only</em> what is known the moment a session begins. Pick a scenario or move the sliders to watch the predicted "binge" risk (45+ min or 10+ videos) change live.
         <span class="tech-pill" style="margin-left: 6px;">LogReg AUC 0.670 · KNN AUC 0.689 · LinReg R² 0.283</span>
       </p>
 
@@ -800,7 +997,7 @@
               <span class="ctrl-val" id="lblDur">25.0 min (Standard)</span>
             </div>
             <input type="range" id="inDur" min="0.5" max="60" step="0.5" value="25" oninput="updateSimulator()" />
-            <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-dim); margin-top:4px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.73rem; color:var(--text-dim); margin-top:4px;">
               <span>0.5m (≤1m = Short)</span><span>30m</span><span>60m</span>
             </div>
           </div>
@@ -845,15 +1042,15 @@
 
         <div class="sim-output">
           <div>
-            <div class="mono" style="font-size: 0.74rem; color: var(--text-dim); letter-spacing: 0.08em;">PREDICTED BINGE RISK</div>
+            <div class="mono" style="font-size: 0.74rem; color: var(--text-dim); letter-spacing: 0.08em;">PREDICTED "BINGE" RISK</div>
             <div class="gauge-box">
               <svg viewBox="0 0 220 125" width="100%">
                 <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="18" stroke-linecap="round"/>
-                <path id="gaugeArc" d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="#FF3B4E" stroke-width="18" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="92" style="transition: stroke-dashoffset 0.35s ease, stroke 0.35s ease;"/>
+                <path id="gaugeArc" d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="#FB5666" stroke-width="18" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="92" style="transition: stroke-dashoffset 0.35s ease, stroke 0.35s ease;"/>
               </svg>
               <div class="gauge-pct" id="simPct">67.3%</div>
             </div>
-            <div class="gauge-verdict" id="simVerdict" style="background: var(--accent-red-soft); color: #FF8A95;">HIGH BINGE RISK</div>
+            <div class="gauge-verdict" id="simVerdict" style="background: var(--accent-red-soft); color: #FDA4AF;">HIGH "BINGE" RISK</div>
           </div>
 
           <div class="cf-box" id="cfBox"></div>
@@ -864,42 +1061,42 @@
       <!-- CAUSAL PROOF RIGHT BELOW -->
       <div class="causal-strip">
         <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px;">
-          <h3>Wait—does searching <em>cause</em> less bingeing, or is it just coincidence?</h3>
+          <h3>Wait: does searching actually <em>cause</em> less binge-watching, or is it just coincidence?</h3>
           <span class="tech-pill">Causal Inference · PSM (1-NN) &amp; IPW</span>
         </div>
-        <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 8px; max-width: 820px;">
-          Fair skepticism: maybe I only search at certain hours or for shorter videos. When we match sessions with the <strong>same hour, year, exam week, category, and starting video length</strong>, the Intent Shield shrinks only slightly—proving it isn't just a timing artifact.
+        <p style="color: var(--text-muted); font-size: 0.93rem; margin-top: 8px; max-width: 820px;">
+          Fair question: maybe I only search at certain hours or for shorter videos. When we compare sessions that share the <strong>same hour, year, exam week, category, and starting video length</strong>, the Intent Shield barely budges. That means it is not just a coincidence of timing.
         </p>
 
         <div class="ate-grid">
           <div>
-            <div class="mono" style="font-size: 0.76rem; color: var(--text-dim); margin-bottom: 12px;">DROP IN BINGE PROBABILITY</div>
+            <div class="mono" style="font-size: 0.75rem; color: var(--text-dim); margin-bottom: 12px;">DROP IN "BINGE" RISK (PERCENTAGE POINTS)</div>
             <div class="ate-bar-row">
-              <div class="ate-bar-top"><span>Raw Difference (Unadjusted)</span><strong class="mono" style="color: var(--text-muted);">−21.7 pp</strong></div>
+              <div class="ate-bar-top"><span>Raw Difference (Unadjusted)</span><strong class="mono" style="color: var(--text-muted);">-21.7 pp</strong></div>
               <div class="bar-track"><div class="bar-fill" style="width: 92%; background: #64748B;"></div></div>
             </div>
             <div class="ate-bar-row">
-              <div class="ate-bar-top"><span>Matched Sessions (PSM)</span><strong class="mono" style="color: var(--accent-blue);">−18.8 pp</strong></div>
+              <div class="ate-bar-top"><span>Matched Sessions (PSM)</span><strong class="mono" style="color: var(--accent-blue);">-18.8 pp</strong></div>
               <div class="bar-track"><div class="bar-fill" style="width: 80%; background: var(--accent-blue);"></div></div>
             </div>
             <div class="ate-bar-row">
-              <div class="ate-bar-top"><span>Weighted Adjustment (IPW)</span><strong class="mono" style="color: var(--accent-teal);">−15.7 pp</strong></div>
+              <div class="ate-bar-top"><span>Weighted Adjustment (IPW)</span><strong class="mono" style="color: var(--accent-teal);">-15.7 pp</strong></div>
               <div class="bar-track"><div class="bar-fill" style="width: 67%; background: var(--accent-teal);"></div></div>
             </div>
           </div>
 
           <div>
-            <div class="mono" style="font-size: 0.76rem; color: var(--text-dim); margin-bottom: 12px;">DROP IN SESSION DURATION</div>
+            <div class="mono" style="font-size: 0.75rem; color: var(--text-dim); margin-bottom: 12px;">DROP IN SESSION DURATION (MINUTES)</div>
             <div class="ate-bar-row">
-              <div class="ate-bar-top"><span>Raw Difference (Unadjusted)</span><strong class="mono" style="color: var(--text-muted);">−8.28 min</strong></div>
+              <div class="ate-bar-top"><span>Raw Difference (Unadjusted)</span><strong class="mono" style="color: var(--text-muted);">-8.28 min</strong></div>
               <div class="bar-track"><div class="bar-fill" style="width: 92%; background: #64748B;"></div></div>
             </div>
             <div class="ate-bar-row">
-              <div class="ate-bar-top"><span>Matched Sessions (PSM)</span><strong class="mono" style="color: var(--accent-blue);">−7.80 min</strong></div>
+              <div class="ate-bar-top"><span>Matched Sessions (PSM)</span><strong class="mono" style="color: var(--accent-blue);">-7.80 min</strong></div>
               <div class="bar-track"><div class="bar-fill" style="width: 86%; background: var(--accent-blue);"></div></div>
             </div>
             <div class="ate-bar-row">
-              <div class="ate-bar-top"><span>Weighted Adjustment (IPW)</span><strong class="mono" style="color: var(--accent-teal);">−5.80 min</strong></div>
+              <div class="ate-bar-top"><span>Weighted Adjustment (IPW)</span><strong class="mono" style="color: var(--accent-teal);">-5.80 min</strong></div>
               <div class="bar-track"><div class="bar-fill" style="width: 64%; background: var(--accent-teal);"></div></div>
             </div>
           </div>
@@ -912,42 +1109,42 @@
   <section id="takeaways" style="border-bottom: none;">
     <div class="container">
       <div class="kicker">Takeaways &amp; Charts</div>
-      <h2>Three rules I'm keeping—and the experiment to prove them.</h2>
-      <p class="lead">Past data tells a clear story; the final step is turning it into action.</p>
+      <h2>Three rules I am keeping, plus the experiment to prove them.</h2>
+      <p class="lead">Past data tells a clear story. The final step is turning these findings into daily habits.</p>
 
       <div class="rules-grid">
         <div class="rule-card">
           <div class="rule-icon">🎯</div>
           <h3 style="margin-bottom: 6px; font-size: 1.1rem;">Skip the Homepage</h3>
-          <p style="font-size: 0.88rem; color: var(--text-muted);">Opening YouTube directly via search or subscriptions cuts distraction drift in half and lowers binge risk by 16–19 points.</p>
+          <p style="font-size: 0.89rem; color: var(--text-muted);">Opening YouTube directly via search or subscriptions cuts distraction drift in half and lowers "binge" risk by 16 to 19 percentage points.</p>
         </div>
         <div class="rule-card">
           <div class="rule-icon">⚡</div>
           <h3 style="margin-bottom: 6px; font-size: 1.1rem;">Watch Out for Daytime Autopilot</h3>
-          <p style="font-size: 0.88rem; color: var(--text-muted);">Scattered scrolling happens in daytime passive Shorts runs—not late at night, where focus is actually highest.</p>
+          <p style="font-size: 0.89rem; color: var(--text-muted);">Scattered scrolling happens in daytime passive Shorts runs, not late at night where topic focus is actually highest.</p>
         </div>
         <div class="rule-card">
           <div class="rule-icon">⏱️</div>
           <h3 style="margin-bottom: 6px; font-size: 1.1rem;">Time-Box Final Week Breaks</h3>
-          <p style="font-size: 0.88rem; color: var(--text-muted);">Final exam weeks quietly add +11 minutes to every session. A hard break timer keeps a breather from becoming a marathon.</p>
+          <p style="font-size: 0.89rem; color: var(--text-muted);">Final exam weeks quietly add +11 minutes to every session. A hard break timer keeps a quick breather from turning into a marathon.</p>
         </div>
       </div>
 
       <div class="rct-banner">
-        <span class="tag tag-teal">WHAT'S NEXT · REAL EXPERIMENT</span>
+        <span class="tag tag-teal">WHAT IS NEXT · REAL EXPERIMENT</span>
         <h3 style="margin-bottom: 8px; font-size: 1.3rem;">A 30-Day Personal A/B Test (N-of-1 RCT)</h3>
         <p style="color: var(--text-muted); font-size: 0.94rem; max-width: 820px;">
-          Historical logs can't see my mood or fatigue on a given day. To measure the true causal effect with zero blind spots, the next step is a 30-day self-experiment: randomly alternate days using a browser extension that <strong>hides the YouTube homepage</strong> (search-only entry) versus the normal feed.
+          Historical logs cannot see my mood or fatigue on a given day. To measure the true causal effect with zero blind spots, the next step is a 30-day self-experiment: randomly alternate days using a browser extension that <strong>hides the YouTube homepage</strong> (search-only entry) versus the normal feed.
         </p>
       </div>
 
       <div class="gallery-box" id="gallery">
         <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;">
           <h3 style="font-size: 1.2rem;">Explore All 8 Notebook Figures</h3>
-          <span class="tech-pill">Exported directly from Notebooks 03–05</span>
+          <span class="tech-pill">Exported directly from Notebooks 03 to 05</span>
         </div>
         <div class="gallery-tabs">
-          <button class="gal-tab active" onclick="showFig(0)">Categories &amp; ECDF</button>
+          <button class="gal-tab active" onclick="showFig(0)">Categories &amp; Duration</button>
           <button class="gal-tab" onclick="showFig(1)">Group Tests</button>
           <button class="gal-tab" onclick="showFig(2)">4-Year Trends</button>
           <button class="gal-tab" onclick="showFig(3)">Markov Matrix</button>
@@ -960,7 +1157,7 @@
           <img id="galImg" src="figures/01_categories_and_duration.png" alt="Analysis figure" />
         </div>
         <div class="gal-caption" id="galCap">
-          <strong>Categories &amp; ECDF:</strong> Macro-category breakdown and smooth session duration curve after removing the 20-minute cap (mean 29.8m, median 19.9m).
+          <strong>Categories &amp; Duration:</strong> Macro-category breakdown and smooth session duration curve after removing the 20-minute cap (mean 29.8m, median 19.9m).
         </div>
       </div>
     </div>
@@ -972,7 +1169,7 @@
         <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--text); font-size: 0.98rem; margin-bottom: 5px;">
           Erdal Berkay Kuş · DSA 210 (Sabancı University)
         </div>
-        <p style="max-width: 540px; font-size: 0.83rem;">
+        <p style="max-width: 540px; font-size: 0.84rem;">
           <strong>Privacy:</strong> No raw Takeout logs, personal search queries, or API keys are published. Everything here runs on aggregated stats and trained model weights.
         </p>
       </div>
@@ -1014,24 +1211,31 @@
       document.getElementById('quizCounter').textContent = `${count} / 3 answered`;
       if (count === 3) {
         const msg = quizState.right === 3
-          ? '3/3 — Sharp eye! You caught every twist in the data.'
-          : `${quizState.right}/3 — That's why we check real logs instead of trusting gut feelings.`;
+          ? '3/3. Sharp eye! You caught every twist in the data.'
+          : `${quizState.right}/3. That is why we check real logs instead of trusting gut feelings.`;
         document.getElementById('quizScoreText').innerHTML = `<strong>Done:</strong> ${msg}`;
       }
     }
 
-    // 4-Year Shift
+    // 4-Year Shift + SVG Line Highlight
     const YEARLY_DATA = {
-      '2023': { shorts: 83.5, med: 4.5, mean: 9.1, note: '<strong>2023 — Peak Short-Form:</strong> Over 4 in 5 videos were under 60 seconds, making sessions short and scattered.' },
-      '2024': { shorts: 56.9, med: 22.3, mean: 31.7, note: '<strong>2024 — University Transition:</strong> Shorts dropped by 27 points while typical session length nearly quintupled.' },
-      '2025': { shorts: 44.7, med: 33.0, mean: 37.7, note: '<strong>2025 — Long-Form Takes Over:</strong> Full-length videos outnumbered Shorts for the first time.' },
-      '2026': { shorts: 26.1, med: 37.5, mean: 37.3, note: '<strong>2026 — Deep Viewing:</strong> Barely a quarter of plays are Shorts; typical sessions last over 8× longer than in 2023.' }
+      '2023': { x: 100, shorts: 83.5, med: 4.5, mean: 9.1, note: '<strong>2023 (Peak Short-Form):</strong> Over 4 in 5 videos were under 60 seconds, keeping sessions short and scattered.' },
+      '2024': { x: 260, shorts: 56.9, med: 22.3, mean: 31.7, note: '<strong>2024 (University Transition):</strong> Shorts dropped by 27 percentage points while typical session length nearly quintupled.' },
+      '2025': { x: 420, shorts: 44.7, med: 33.0, mean: 37.7, note: '<strong>2025 (Long-Form Takes Over):</strong> Full-length videos outnumbered Shorts for the first time.' },
+      '2026': { x: 580, shorts: 26.1, med: 37.5, mean: 37.3, note: '<strong>2026 (Deep Viewing):</strong> Barely a quarter of plays are Shorts; typical sessions last over 8 times longer than in 2023.' }
     };
 
     function selectYear(y) {
       const d = YEARLY_DATA[y];
       document.querySelectorAll('.year-tab').forEach(b => b.classList.toggle('active', b.textContent === y));
       document.querySelectorAll('.spark-col').forEach(c => c.classList.toggle('active', c.dataset.y === y));
+      document.getElementById('activeYearGuide').setAttribute('x1', d.x);
+      document.getElementById('activeYearGuide').setAttribute('x2', d.x);
+      ['2023', '2024', '2025', '2026'].forEach(yr => {
+        const r = yr === y ? '7.5' : '5';
+        document.getElementById('ptS-' + yr).setAttribute('r', r);
+        document.getElementById('ptM-' + yr).setAttribute('r', r);
+      });
       document.getElementById('evoShortsVal').textContent = d.shorts.toFixed(1) + '%';
       document.getElementById('evoShortsBar').style.width = d.shorts + '%';
       document.getElementById('evoMedVal').textContent = d.med.toFixed(1) + ' min';
@@ -1045,12 +1249,12 @@
     const INTENT_DATA = {
       passive: {
         color: 'var(--accent-red)', binge: '51.6%', dur: '21.2 min', sw: '4.04', cos: '0.107',
-        tag: 'PASSIVE ENTRY · 25,262 transitions', tagColor: '#FF8A95',
+        tag: 'PASSIVE ENTRY · 25,262 transitions', tagColor: '#FDA4AF',
         ent: 47.7, learn: 20.1, pb: 26.0, mus: 6.2
       },
       search: {
         color: 'var(--accent-teal)', binge: '29.9%', dur: '9.4 min', sw: '1.67', cos: '0.201',
-        tag: 'SEARCH ENTRY · −23.8 pp less Entertainment drift', tagColor: '#6EE7B7',
+        tag: 'SEARCH ENTRY · Distraction cut in half (47.7% to 24.0%)', tagColor: '#99F6E4',
         ent: 24.0, learn: 38.0, pb: 28.1, mus: 9.9
       }
     };
@@ -1082,7 +1286,7 @@
     // Live Logistic Regression Simulator (exact trained parameters from Notebook 05)
     const MODEL = {
       labels: [
-        'Deliberate Search', 'Start Hour', 'Late Night (00–05)', 'Weekend',
+        'Deliberate Search', 'Start Hour', 'Late Night (00 to 05)', 'Weekend',
         'Final Exam Week', 'Starts with a Short', 'First Video Length', 'Year',
         'Learning & Info', 'Music', 'Other / Unknown', 'People & Blogs'
       ],
@@ -1151,11 +1355,11 @@
 
       const arc = document.getElementById('gaugeArc');
       arc.style.strokeDashoffset = 283 - (283 * res.prob);
-      let color = '#10B981', vText = 'LOW BINGE RISK', vBg = 'var(--accent-teal-soft)', vCol = '#6EE7B7';
+      let color = '#2DD4BF', vText = 'LOW "BINGE" RISK', vBg = 'var(--accent-teal-soft)', vCol = '#99F6E4';
       if (pct >= 60) {
-        color = '#FF3B4E'; vText = 'HIGH BINGE RISK'; vBg = 'var(--accent-red-soft)', vCol = '#FF8A95';
+        color = '#FB5666'; vText = 'HIGH "BINGE" RISK'; vBg = 'var(--accent-red-soft)'; vCol = '#FDA4AF';
       } else if (pct >= 40) {
-        color = '#F59E0B'; vText = 'MODERATE RISK'; vBg = 'var(--accent-amber-soft)', vCol = '#FCD34D';
+        color = '#FBBF24'; vText = 'MODERATE RISK'; vBg = 'var(--accent-amber-soft)'; vCol = '#FDE68A';
       }
       arc.style.stroke = color;
       document.getElementById('simPct').textContent = pct.toFixed(1) + '%';
@@ -1167,7 +1371,7 @@
 
       const cfBox = document.getElementById('cfBox');
       if (simSearchVal === 0) {
-        cfBox.innerHTML = `<strong>What if you searched instead?</strong> Changing <em>only</em> Passive → Search drops binge risk to <strong style="color:var(--accent-teal);">${cfPct.toFixed(1)}%</strong> (<span class="mono">${diff.toFixed(1)} pp</span>).`;
+        cfBox.innerHTML = `<strong>What if you searched instead?</strong> Changing <em>only</em> Passive to Search drops "binge" risk to <strong style="color:var(--accent-teal);">${cfPct.toFixed(1)}%</strong> (<span class="mono">${diff.toFixed(1)} pp</span>).`;
       } else {
         cfBox.innerHTML = `<strong>Search is protecting you:</strong> Opening this exact session passively from the homepage raises risk to <strong style="color:var(--accent-red);">${cfPct.toFixed(1)}%</strong> (<span class="mono">+${diff.toFixed(1)} pp</span>).`;
       }
@@ -1177,7 +1381,7 @@
         `<div class="mono" style="font-size:0.7rem; color:var(--text-dim); margin-bottom:5px;">BIGGEST DRIVERS IN THIS SCENARIO:</div>` +
         sorted.map(d => {
           const sign = d.val >= 0 ? '+' : '';
-          const col = d.val >= 0 ? '#FF8A95' : '#6EE7B7';
+          const col = d.val >= 0 ? '#FDA4AF' : '#99F6E4';
           return `<div class="driver-item"><span>${d.label}</span><span class="mono" style="color:${col}; font-weight:700;">${sign}${d.val.toFixed(2)}</span></div>`;
         }).join('');
     }
@@ -1208,14 +1412,14 @@
 
     // Gallery
     const FIGURES = [
-      { src: 'figures/01_categories_and_duration.png', cap: '<strong>Categories &amp; ECDF:</strong> Macro-category breakdown and smooth session duration curve after removing the 20-minute cap (mean 29.8m, median 19.9m).' },
+      { src: 'figures/01_categories_and_duration.png', cap: '<strong>Categories &amp; Duration:</strong> Macro-category breakdown and smooth session duration curve after removing the 20-minute cap (mean 29.8m, median 19.9m).' },
       { src: 'figures/02_group_comparisons.png', cap: '<strong>Group Comparisons:</strong> Entry intent, category switching, late-night duration, and late-night shares across holidays, normal semesters, and final exam weeks.' },
       { src: 'figures/03_yearly_trends.png', cap: '<strong>4-Year Trends:</strong> Video-level Shorts dropping from 83.5% (2023) to 26.1% (2026) while typical session length climbs.' },
-      { src: 'figures/04_markov_transition_matrix.png', cap: '<strong>Markov Matrix:</strong> Category transition probabilities overall (left) and the −23.8 pp drop in Learning → Entertainment drift after a search (right).' },
-      { src: 'figures/05_semantic_drift_nlp.png', cap: '<strong>NLP Coherence:</strong> Consecutive TF-IDF similarity across 2,422 multi-video sessions—nearly 2× higher after search and >2× higher at late night.' },
+      { src: 'figures/04_markov_transition_matrix.png', cap: '<strong>Markov Matrix:</strong> Category transition probabilities overall (left) and the 23.8 percentage-point drop in Learning to Entertainment drift after a search (right).' },
+      { src: 'figures/05_semantic_drift_nlp.png', cap: '<strong>NLP Coherence:</strong> Consecutive TF-IDF similarity across 2,422 multi-video sessions: nearly 2x higher after search and +114% higher at late night.' },
       { src: 'figures/06_kmeans_pca_clusters.png', cap: '<strong>K-Means &amp; PCA:</strong> Elbow curve, Silhouette scores, and 2D PCA map separating the four viewing personas.' },
       { src: 'figures/07_supervised_ml_results.png', cap: '<strong>Supervised ML:</strong> Zero-leakage Logistic Regression confusion matrix and feature weights showing search and Learning &amp; Info as the strongest anti-binge signals.' },
-      { src: 'figures/08_causal_inference_psm_ipw.png', cap: '<strong>Causal PSM &amp; IPW:</strong> Propensity score overlap (left) and binge reduction estimates surviving confounder adjustment (−18.8 pp PSM, −15.7 pp IPW).' }
+      { src: 'figures/08_causal_inference_psm_ipw.png', cap: '<strong>Causal PSM &amp; IPW:</strong> Propensity score overlap (left) and "binge" risk reduction estimates surviving confounder adjustment (-18.8 pp PSM, -15.7 pp IPW).' }
     ];
 
     function showFig(idx) {
